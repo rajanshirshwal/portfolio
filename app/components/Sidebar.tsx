@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { sidebarStyles as s } from '../../public/dummyStyles';
 import Image from "next/image";
+import { TypingAnimation } from "@/app/components/ui/typing-animation";
+import Link from "next/link";
 
 type IconProps = React.SVGProps<SVGSVGElement> & { className?: string };
 
@@ -138,8 +140,22 @@ export default function Sidebar(): React.ReactElement {
                             <div className={s.mobileName}>
                                 Rajan Kumar
                             </div>
+                            <TypingAnimation words={["Software Engineer", "Full Stack Developer", "Problem Solver"]} loop />
                         </div>
                     </div>
+
+                    <nav id="desktop-sidebar" className={s.navContainer} area-label="primary">
+                        <ul className={s.navList}>
+                            {navItems.map(({ href, label, Icon }) => (
+                                <li key={href} >
+                                    <Link href={href} className={`${s.navItem} ${pathname === href ? s.navItemActive : s.navItemInactive} `} area-current={pathname === href ? "page" : undefined}>
+                                        <Icon className={s.navIcon} />
+                                        <span className={s.navLabel}>{label}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </>
